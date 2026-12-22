@@ -1,0 +1,147 @@
+/* The scene root is isolated so the in-game HUD and native dialogs always
+   stay above the 3D context. Keep world/group parents free of flattening filters. */
+.sp-space {
+  --sp-gold:#ebc98b;
+  --sp-pearl:#fff1cf;
+  --sp-line:rgba(232,195,131,.5);
+  --sp-glass:linear-gradient(135deg,#07141df0,#0e2630df);
+  position:absolute;inset:0;isolation:isolate;overflow:hidden;
+  touch-action:none;user-select:none;-webkit-user-drag:none;
+  color:var(--sp-pearl);background:#121113;
+}
+.sp-space *{box-sizing:border-box;-webkit-user-drag:none}
+.sp-space img{max-width:none;pointer-events:none;user-select:none}
+.sp-space button.sp-btn{border:none;padding:0;display:flex;align-items:center;justify-content:center;color:inherit;font:inherit;gap:0;pointer-events:auto;white-space:nowrap;background:none;cursor:pointer}
+.sp-space button[hidden]{display:none!important}
+.sp-space button.sp-btn:active{transform:none}
+.sp-space button.sp-btn:hover{filter:none}
+.sp-space button.sp-btn:focus-visible{outline:2px solid #ffefbe;outline-offset:4px}
+.sp-lens,.sp-wallet-view{position:absolute;inset:0;cursor:grab;touch-action:none;perspective-origin:50% 50%}
+.sp-world,.sp-group,.sp-wallet-rig,.sp-wallet-spine{position:absolute;left:0;top:0;width:0;height:0;transform-style:preserve-3d;transform-origin:0 0}
+.sp-world,.sp-wallet-rig{left:50%;top:50%}
+.sp-plane{position:absolute;background-size:100% 100%;background-repeat:no-repeat;backface-visibility:hidden;pointer-events:none}
+.sp-grabbing .sp-lens,.sp-grabbing button.sp-btn,.sp-grabbing .sp-wallet-view,.sp-grabbing .sp-wallet-view *{cursor:grabbing!important}
+.sp-space:after{position:absolute;inset:0;content:"";pointer-events:none;z-index:1;background:radial-gradient(ellipse at 50% 45%,transparent 50%,#09101a56 92%,#040913a6 110%),linear-gradient(0deg,#020a13cd,transparent 19%,transparent 90%,#040a127a)}
+.sp-light,.sp-frost{background:radial-gradient(ellipse,#ffcb6d52,#ffab3d1a 32%,transparent 69%);animation:sp-glow 6s ease-in-out infinite alternate}
+.sp-frost{background:radial-gradient(ellipse,#abdcff40,#6195d71e 25%,transparent 70%)}
+@keyframes sp-glow{from{opacity:.79}to{opacity:1}}
+.sp-shadow{background:radial-gradient(ellipse,#0b070ad9 5%,#0f090aae 28%,transparent 70%)}
+.sp-floor{background-color:#1e1919;box-shadow:inset 0 0 235px #05050fcb}
+.sp-floor:before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 30% 25%,#ffca7c1a,transparent 34%),linear-gradient(55deg,#050b166b,transparent 56%,#0e0a164f)}
+.sp-roof{background:repeating-linear-gradient(0deg,#22131099 0 4px,#7e523370 5px 6px,transparent 8px 150px),linear-gradient(#1a1112a1,#0c0b10ab),url(spaces/wood.webp);background-size:auto,auto,50% 50%}
+.sp-luggage{filter:drop-shadow(8px 15px 14px #0705119e)}
+/* Characters are grounded on the same floor as the columns and luggage. */
+.sp-scene{background-color:#100d14;background-position:center bottom;background-size:100% 100%}
+.sp-scene:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#0b101559 1%,#110f1210 53%,#0b121c70 91%,#100e1585 100%),linear-gradient(90deg,#0a101679,transparent 8%,transparent 92%,#09101a9e)}
+.sp-scene.sp-main-scene{background-size:100% 138%;background-position:50% 12%}
+.sp-station .sp-scene.sp-main-scene{background-size:100% 139%;background-position:50% 5%}
+.sp-roof{box-shadow:inset 0 0 0 24px #251a19,inset 0 0 0 30px #92572e,inset 0 0 0 69px #2b1513,inset 0 0 0 73px #825329,inset 0 0 152px 50px #050710}
+.sp-station .sp-roof{background:repeating-linear-gradient(90deg,#0f1418 0 21px,#936c48 24px,#0b0d12 29px,transparent 34px 340px),repeating-linear-gradient(#131e20 0 22px,#704729 26px,#111211 31px,transparent 34px 340px),radial-gradient(ellipse,#647786,#16272e 69%,#0e0c11)}
+.sp-ball .sp-roof{background:repeating-linear-gradient(45deg,#100c1088 0 20px,#724429 22px,#251312 28px,transparent 30px 389px),repeating-linear-gradient(-45deg,#100c1088 0 20px,#734126 22px,#251312 28px,transparent 30px 389px),radial-gradient(ellipse,#70502e,#3b1e1b 54%,#0e0c11)}
+.sp-col{border-block:16px ridge #c99448;box-shadow:0 0 19px #1b1213;background:linear-gradient(90deg,#0b0d0f,#372017 7%,#ad7442 10%,#41281c 13%,#170e0c 25%,#100d0c 51%,#55311c 72%,#ad6c3b 87%,#39160b 90%,#140e0d)}
+.sp-station .sp-col{background:linear-gradient(90deg,#0e1815,#835c38 7%,#bd9c63 10%,#26392f 13%,#152625 31%,#0a1a18 65%,#1a3836 79%,#a3733f 86%,#283f39 90%,#0a100f)}
+.sp-col:before,.sp-col:after{content:"";position:absolute;inset:85% -6% 0;background:inherit;border-block:13px ridge #866038;box-shadow:0 3px 13px #0d0b0a}
+.sp-col:after{inset:31% -9% 65%}
+.sp-candle{mask-image:linear-gradient(90deg,transparent,#000 20%,#000 79%,transparent)}
+.sp-reflect{overflow:hidden;mask-image:linear-gradient(0deg,#000a,transparent 93%);opacity:.46;filter:blur(3px)}
+.sp-reflect img{position:absolute;width:100%;height:620px;object-fit:contain;object-position:bottom;bottom:0;left:0}
+.sp-space button.sp-guest{position:absolute;left:-195px;width:390px;backface-visibility:hidden;overflow:visible;flex-direction:column;justify-content:flex-end;cursor:pointer}
+.sp-guest.sp-greet{transform-origin:center 97%;animation:sp-turn .72s ease both}
+.sp-guest.sp-greet[data-gesture=bow]{animation-name:sp-bow}
+.sp-guest.sp-greet[data-gesture=nod]{animation-name:sp-nod}
+@keyframes sp-turn{35%,55%{transform:rotateY(-9deg) translateZ(8px)}}
+@keyframes sp-nod{40%,53%{transform:translateY(8px) rotateX(-3deg) rotateZ(.7deg)}}
+@keyframes sp-bow{41%,54%{transform:translateY(9px) rotateX(-7deg) rotateZ(-1deg)}}
+.sp-costume{width:100%;height:100%;display:block;object-fit:contain;object-position:bottom;transform-origin:50% 99%;animation:sp-stand var(--tempo) ease-in-out var(--start) infinite alternate;filter:var(--sp-portrait-filter) drop-shadow(14px 11px 8px #0909165c) drop-shadow(-3px 0 1.5px #ffcc8961);transition:filter .38s ease}
+.sp-station{--sp-portrait-filter:saturate(.91) sepia(.14) brightness(.94)}
+.sp-ball{--sp-portrait-filter:saturate(1.07) sepia(.08) brightness(.91)}
+.sp-right-lit .sp-costume{filter:var(--sp-portrait-filter) drop-shadow(-9px 9px 8px #0b061757) drop-shadow(3px 0 1px #ffda8459)}
+.sp-bust .sp-costume{mask-image:linear-gradient(0deg,transparent,#000 31%)}
+.sp-guest:is(:hover,:focus-visible) .sp-costume{filter:brightness(1.05) drop-shadow(0 0 16px #ffc76a55)}
+@keyframes sp-stand{from{transform:rotate(var(--sway)) translateY(-1px)}to{transform:rotate(0) translateY(1px)}}
+.sp-space button.sp-name{color:#ffecc3;position:absolute;min-width:96px;max-width:390px;padding:5px 13px;top:0;left:0;border-block:1px solid #d7b271a3;text-align:center;background:linear-gradient(90deg,transparent,#071623df 13%,#06131fee 50%,#071723e6 87%,transparent);text-shadow:0 1px 4px #040a0c;font:700 clamp(14px,1.9vh,19px)/1.38 var(--h,serif);letter-spacing:.07em;white-space:nowrap;transition:color .2s}
+.sp-name:after,.sp-name:before{content:"";display:inline-block;vertical-align:middle;width:4px;height:4px;transform:rotate(45deg);background:#d5ad6d;margin:0 9px 2px}
+.sp-space button.sp-name:hover{color:#fff6de;border-color:#fff0c5;background:linear-gradient(90deg,transparent,#563317f2 21%,#26180ef7 55%,#563317ed 79%,transparent)}
+/* Scenic controls stay outside the perspective tree. */
+.sp-nav{position:absolute;inset:0;pointer-events:none;z-index:2;--sp-x:max(2vw,env(safe-area-inset-left),env(safe-area-inset-right),12px);--sp-y:max(2vh,env(safe-area-inset-bottom),13px)}
+.sp-space .sp-nav .sp-prev,.sp-space .sp-nav .sp-next,.sp-space button.sp-reverse,.sp-space button.sp-face{
+  position:absolute;top:calc(50% - 25px);width:49px;height:49px;background:var(--sp-glass);
+  border:1px solid var(--sp-line);border-radius:50%;font:37px/.8 Georgia,serif;
+  color:var(--sp-gold);padding:0 0 6px;text-shadow:0 2px 2px #03101a;box-shadow:0 5px 18px #050c12a1;
+}
+.sp-prev{left:var(--sp-x)}.sp-next{right:var(--sp-x)}
+.sp-location{position:absolute;bottom:var(--sp-y);left:50%;transform:translateX(-50%);text-align:center;line-height:1.2;color:var(--sp-pearl);text-shadow:1px 1px 3px #010609,0 0 10px #050911;font:700 clamp(14px,2vh,19px) var(--h,serif);letter-spacing:.13em;white-space:nowrap}
+.sp-place{display:inline-block;background:linear-gradient(90deg,transparent,#03121ca8 25%,#03121ca8 75%,transparent);padding:4px 18px}
+.sp-ticks{display:flex;align-items:center;justify-content:center}
+.sp-space button.sp-goto{width:32px;height:25px}
+.sp-goto:after{content:"";display:block;width:8px;height:8px;border:1px solid var(--sp-gold);transform:rotate(45deg);background:#111e26;box-shadow:1px 1px 4px #000}
+.sp-goto[aria-pressed=true]:after{background:var(--sp-gold);box-shadow:0 0 12px #ffcd7680}
+.sp-tools{position:absolute;bottom:var(--sp-y);right:var(--sp-x);display:flex;align-items:center;background:var(--sp-glass);border:1px solid var(--sp-line);border-radius:3px}
+.sp-space .sp-tools .sp-btn{height:39px;width:41px;font:400 20px/1 var(--ui,sans-serif);color:var(--sp-gold)}
+.sp-space .sp-tools .sp-btn+.sp-btn{border-left:1px solid #b88c585c}
+.sp-space .sp-tools .sp-reset{font-size:26px;padding-bottom:3px}
+.sp-nav .sp-btn:hover,.sp-wallet-space .sp-reverse:hover,.sp-wallet-space .sp-face:hover{color:#fff4cd;border-color:var(--sp-gold);background-color:#7555355e}
+.sp-hint,.sp-wallet-tip{position:absolute;left:var(--sp-x);bottom:var(--sp-y);white-space:nowrap;padding:8px 16px;font:14px/1.45 var(--ui,sans-serif);color:#ffe8b6;border-left:1px solid var(--sp-gold);background:linear-gradient(90deg,#081219e5 65%,transparent);text-shadow:1px 1px 2px #010609;transition:opacity .5s;pointer-events:none}
+.sp-hide{opacity:0}
+/* Hinged wallet. Back, stitches and portrait are separate surfaces. */
+.sp-wallet-space{--sp-x:max(2vw,env(safe-area-inset-left),env(safe-area-inset-right),12px);--sp-y:max(3vh,env(safe-area-inset-bottom),16px);background:radial-gradient(ellipse at center,#1a0e092e,#030915d4 86%),url(images/hall.webp) center 65%/cover}
+.sp-wallet-view{overflow:hidden;background:linear-gradient(0deg,#190f13a8,#25110e26);cursor:grab}
+.sp-wallet-rug{position:absolute;left:-40%;top:18%;width:180%;height:200%;transform:rotateX(61deg) rotateZ(-16deg);transform-origin:50% 25%;background:radial-gradient(ellipse at 53% 15%,#ffc37f28,transparent 36%),url(spaces/rug.webp) center top/60% 80%;box-shadow:inset 0 0 140px #090509;filter:brightness(.72);transition:opacity .58s}
+.sp-wallet-shade{position:absolute;inset:-3%;transform:translateZ(-10px);background:radial-gradient(ellipse at 50% 48%,#ffd18c13 8%,#140a0e36 47%,#01091199 92%);transition:background-color .35s}
+.sp-wallet-space:not([data-step="0"]) .sp-wallet-rug{opacity:.36}
+.sp-wallet-space:not([data-step="0"]) .sp-wallet-shade{background-color:#04091280;backdrop-filter:blur(4px)}
+.sp-wallet-rig{top:47%;transition:transform .45s cubic-bezier(.21,.75,.26,.99)}
+.sp-wallet-spine{transition:transform .6s ease-in-out}
+.sp-grabbing .sp-wallet-rig{transition:none}
+.sp-group.sp-wing{transform-origin:104px 0 0;transition:transform .75s cubic-bezier(.24,.67,.29,1)}
+.sp-leaf,.sp-fold,.sp-photo,.sp-outer,.sp-photo-back,.sp-hide-leather{pointer-events:auto;cursor:grab}
+.sp-hide-leather{border-radius:13px;background:#39190d;border:2px solid #69331d;backface-visibility:visible}
+.sp-leaf{border-radius:15px;box-shadow:inset -7px -11px 26px #1b0807a8}
+.sp-inner{box-shadow:inset 1px -8px 19px #140700ad,0 1px 4px #140802aa}
+.sp-outer{box-shadow:0 16px 27px #10070663,inset -4px 1px 21px #1b090883}
+.sp-outer:after,.sp-inner:after{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(132deg,#ffdf911a,transparent 42%,#1505035c)}
+.sp-group.sp-photo-rig{transition:transform .65s cubic-bezier(.18,.7,.31,.99)}
+.sp-wallet-space:is([data-step="0"],[data-step="1"]) .sp-photo-rig{visibility:hidden}
+.sp-photo,.sp-photo-back{box-shadow:0 6px 15px #170a07ae,3px -2px 0 #edd5a8;outline:1px solid #71553b}
+.sp-photo-back{background:linear-gradient(90deg,#8e683b,#e1cc96 5%,#f0d8af 16%,#dfc894 94%,#be9053)}
+.sp-photo:after{content:"";position:absolute;inset:0;background:linear-gradient(161deg,#ffebaf42,transparent 35%,#42220815 84%),linear-gradient(90deg,transparent 94%,#e3d6ad62 95%,#4f321a63 97%,transparent)}
+.sp-fold{border-radius:8px 8px 11px 11px;box-shadow:inset 0 7px 7px #f1a83a12;clip-path:polygon(0 30%,100% 0,100% 100%,0 100%);border-top:2px solid #9f6543;filter:brightness(.88)}
+.sp-space button.sp-reverse,.sp-space button.sp-face{z-index:3;font:26px/1 sans-serif;top:46%;padding:0 0 3px}
+.sp-space .sp-face{left:var(--sp-x)}.sp-space .sp-reverse{right:var(--sp-x)}
+.sp-wallet-tip{z-index:2;pointer-events:none}
+.sp-wallet-controls{position:absolute;z-index:2;bottom:var(--sp-y);left:50%;transform:translateX(-50%);text-align:center;width:min(590px,72vw);pointer-events:none}
+.sp-wallet-note{font:700 clamp(16px,2.2vh,24px)/1.6 var(--h,serif);color:var(--sp-pearl);text-shadow:0 2px 4px #09090d;background:linear-gradient(90deg,transparent,#08121b9c 28%,#08121b9c 72%,transparent);margin-bottom:10px}
+.sp-space button.sp-wallet{background:linear-gradient(135deg,#b98248,#f7da9b 44%,#e4b878 88%);border:1px solid #e7c896;color:#261708;min-height:43px;min-width:14ch;margin:auto;box-shadow:0 6px 24px #10070875;padding:8px 26px;letter-spacing:.12em;font:700 clamp(16px,2.2vh,21px)/1.2 var(--h,serif)}
+.sp-space button.sp-wallet:hover{background:#ffe4a9;color:#23180c}
+@media(max-height:590px),(max-width:940px){
+  .sp-nav{--sp-y:8px;--sp-x:10px}
+  .sp-space .sp-nav .sp-prev,.sp-space .sp-nav .sp-next,.sp-space button.sp-reverse,.sp-space button.sp-face{width:38px;height:38px;font-size:29px;top:calc(50% - 19px)}
+  .sp-space button.sp-reverse,.sp-space button.sp-face{font-size:21px}
+  .sp-space .sp-tools .sp-btn{width:34px;height:32px;font-size:18px}
+  .sp-space button.sp-goto{width:27px;height:21px}
+  .sp-space button.sp-name{font-size:13px;min-width:70px;padding:4px 9px}
+  .sp-name:after,.sp-name:before{display:none}
+  .sp-place{font-size:13px;padding-block:0}
+  .sp-hint{font-size:13px}
+  .sp-wallet-controls{bottom:max(9px,env(safe-area-inset-bottom))}
+  .sp-wallet-note{margin-bottom:6px;font-size:15px}
+  .sp-space button.sp-wallet{min-height:35px;font-size:15px}
+  .sp-wallet-tip{font-size:12px;bottom:12px;padding:5px 10px}
+}
+@media(max-width:720px){
+  .sp-location{left:12px;transform:none}
+  .sp-hint,.sp-wallet-tip{display:none}
+  .sp-wallet-controls{width:90vw}
+  .sp-space button.sp-name{font-size:14px}
+}
+@media(max-height:410px){
+  .sp-wallet-tip{display:none}
+  .sp-wallet-note{font-size:14px;line-height:1.35}
+  .sp-space button.sp-wallet{padding-block:4px;min-height:31px}
+  .sp-wallet-rig{top:46%}
+  .sp-nav .sp-hint{display:none}
+  .sp-space button.sp-name{font-size:12px;padding:3px 8px}
+}
+@media(prefers-reduced-motion:reduce){
+  .sp-space *,.sp-space *:before,.sp-space *:after{animation:none!important;transition:none!important}
+}

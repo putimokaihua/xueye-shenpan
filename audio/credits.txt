@@ -1,0 +1,56 @@
+《东方快车谋杀案》游戏原声及授权说明
+
+背景音乐 © Kevin MacLeod (incompetech.com)
+Creative Commons Attribution 4.0 International (CC BY 4.0)
+https://creativecommons.org/licenses/by/4.0/
+本地副本按游戏场景调节响度、裁剪静音并重编码为 MP3，部分声道合并。舞会选用节选并淡出，播放时循环及交叉淡化。
+Source recordings were normalized, trimmed and re-encoded, some downmixed to mono. Grand Dark Waltz Allegretto was excerpted with a fade. Playback loops and crossfades.
+游戏交互及环境音效由 Web Audio 实时合成。
+
+标题画面　home.mp3
+Ghost Dance — Kevin MacLeod (incompetech.com) · CC BY 4.0
+https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100573
+
+车站　station.mp3
+Frost Waltz (Alternate) — Kevin MacLeod (incompetech.com) · CC BY 4.0
+https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100531
+
+餐车　lounge.mp3
+Night on the Docks - Sax — Kevin MacLeod (incompetech.com) · CC BY 4.0
+https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100137
+
+悬疑　suspense.mp3
+Unnatural Situation — Kevin MacLeod (incompetech.com) · CC BY 4.0
+https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100464
+
+雪夜　night.mp3
+Aftermath — Kevin MacLeod (incompetech.com) · CC BY 4.0
+https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100575
+
+调查　mystery.mp3
+Comfortable Mystery 3 — Kevin MacLeod (incompetech.com) · CC BY 4.0
+https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100536
+
+危机　crisis.mp3
+Constance — Kevin MacLeod (incompetech.com) · CC BY 4.0
+https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100850
+
+揭案　truth.mp3
+Dark Dance — Kevin MacLeod (incompetech.com) · CC BY 4.0
+https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100398
+
+舞会　ballroom.mp3
+Grand Dark Waltz Allegretto — Kevin MacLeod (incompetech.com) · CC BY 4.0
+https://incompetech.com/music/royalty-free/index.html?isrc=USUAN2100019
+
+余韵　good.mp3
+Long Road Ahead — Kevin MacLeod (incompetech.com) · CC BY 4.0
+https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100588
+
+落幕　bad.mp3
+Lost Time — Kevin MacLeod (incompetech.com) · CC BY 4.0
+https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1500032
+
+卷宗　library.mp3
+Comfortable Mystery 2 — Kevin MacLeod (incompetech.com) · CC BY 4.0
+https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100537

@@ -1,0 +1,101 @@
+/* Reading room and ending register. Keep outside of the stage's type scale. */
+#panel.book:before{background:linear-gradient(105deg,#04121df5,#06141eda 48%,#0b1d27bf)}
+#panel.book .ph h2{letter-spacing:.06em}
+#panel.book .ph .en{display:none}
+#panel.book #content{overflow:hidden}
+.folio.library{width:min(100%,1450px);gap:clamp(14px,2.5vw,44px);min-height:0}
+.folio.library aside{flex:0 0 clamp(195px,23vw,305px);gap:2px;padding:0 .5rem .8rem 0;overscroll-behavior:contain;scrollbar-width:thin}
+.library aside h3{font:500 clamp(13px,1.6vh,17px)/1.5 var(--ui);letter-spacing:.08em;color:#becac8;margin:1.15em 0 .45em .7em}
+.library aside h3:first-child{margin-top:.2em}
+.library .entry{padding:.56em .74em;gap:.8em;min-height:max(38px,4.7vh);font:400 clamp(15px,min(1.3vw,2.1vh),20px)/1.5 var(--ui);border:0;border-left:3px solid transparent;color:#eae3d7;background:none}
+.library .entry b{font:normal 1em/1 Georgia,serif;color:#bfad8b;font-variant-numeric:tabular-nums}
+.library .entry.chosen,.library .entry.chosen:hover{color:#fff2cf;background:#d7b57524;border-left-color:#d6b675;filter:none}
+.library .entry.chosen b{color:#ffdb91}
+.book #article{
+ min-width:0;min-height:0;border:1px solid #d0b98f;box-shadow:0 6px 28px #0005;
+ color-scheme:light;background:#eee8d9;color:#242b2c;scrollbar-color:#9f9075 #ece4d1;
+ padding:clamp(20px,4vh,62px) clamp(20px,4.8vw,84px);overscroll-behavior:contain;
+ font:400 clamp(16px,min(1.4vw,2.28vh),22px)/1.88 var(--ui);overflow-wrap:anywhere
+}
+.book #article article{max-width:44em;margin:0 auto;text-align:left}
+.book #article header{border-bottom:1px solid #bfaf8d;margin-bottom:1.1em}
+.book #article small{font:500 max(13px,.78em)/1.5 var(--ui);color:#795535;letter-spacing:.02em}
+.book #article h2{margin:.2em 0 .52em;color:#212a2c;font-size:1.84em;letter-spacing:.04em}
+.book #article h3{color:#633621;letter-spacing:.03em;font-size:1.17em;margin:1.25em 0 .38em}
+.book #article p{font:inherit;letter-spacing:.02em;color:inherit;margin:0 0 .82em}
+.book #article p.summary{color:#2c3b3e;font-size:1.06em;line-height:1.82}
+.book #article dl{font-size:.93em;margin:1.35em 0 1.58em;padding:.55em 1em;background:#e2dbc8;border-left:3px solid #8b6847}
+.book #article dl div{display:grid;grid-template-columns:minmax(5.8em,21%) minmax(0,1fr);gap:.6em;padding:.3em 0}
+.book #article dl div+div{border-top:1px solid #c7bba299}
+.book #article dt{color:#673e28}
+.book #article dd{margin:0}
+.book #article .reread{color:#653f29;border-left:3px solid #8b6847;padding:.45em 1em;margin:1.5em 0;background:#e3dccb}
+.book #article summary{cursor:pointer}
+.book #article .reread p{color:#293336;margin:.45em 0}
+.book #article footer{padding:0;margin-top:2em;border-top:1px solid #bdaf93;font-size:max(.88em,14px);color:#574d41;line-height:1.65}
+.book #article a,.book #article footer a{font:inherit;display:inline;margin:0;color:#154c58;text-decoration-thickness:1px;text-underline-offset:.18em}
+.book #article a:hover{color:#8d3f1d}
+.book #article ul{list-style:none;padding:0;margin:.65em 0 1.25em}
+.book #article li{margin:.38em 0}
+.book #article li span{font-size:.94em;display:inline-block;margin-left:1em;color:#665942}
+.book #article .tracklist li{padding:.56em 0;border-bottom:1px solid #cabc9d}
+.book #article .tracklist li span{margin:0;color:#514838;display:block;font-size:.85em}
+.book #article nav{border-top:1px solid #bdaf93;margin-top:1.3em;padding-top:.7em;display:flex;justify-content:space-between;gap:1em}
+.book #article nav button{flex-direction:column;align-items:flex-start;gap:.15em;padding:.5em 0;white-space:normal;text-align:left;color:#164652;min-height:44px}
+.book #article nav button:last-child{align-items:flex-end;text-align:right}
+.book #article nav button:hover{color:#783523;filter:none}
+.book #article :focus-visible{outline:2px solid #7c532b;outline-offset:3px}
+.book #article ::selection{color:#fff;background:#274851}
+.endings .achieve{grid-template-columns:repeat(6,minmax(0,1fr));grid-template-rows:none;grid-auto-rows:minmax(clamp(120px,13.9vw,260px),1fr);gap:1.5vh 1.1vw;overscroll-behavior:contain;padding:3px}
+.endings .award{min-height:0;min-width:0;overflow:hidden}
+.endings .award div{background-position:50% 34%}
+.endings .award span{white-space:normal;line-height:1.35;font-size:clamp(14px,min(2.05vh,1.22vw),21px);padding:.6em .25em}
+.endings .award b{margin-right:.55em;font-size:.88em}
+.endings .medals{flex-wrap:wrap}
+.endings .medals span{white-space:nowrap}
+dialog.epilogue{width:min(620px,90vw);overscroll-behavior:contain;overflow:auto}
+.epilogue .cgPreview{display:block;position:relative;margin:0 auto 1em;width:100%;overflow:hidden;border:1px solid #cfaf75}
+.epilogue .cgPreview img{display:block;width:100%;height:clamp(115px,26vh,335px);object-fit:cover;object-position:center 34%}
+.epilogue .cgPreview .ic{position:absolute;right:.8em;bottom:.8em;color:#fbe4b3;background:#031119b5;width:2em;height:2em;padding:.42em;border-radius:50%}
+.epilogue details summary{cursor:pointer;color:#e8c88e}
+.epilogue details p{margin:.55em 0 0;color:#dee3d9;font-size:.94em}
+dialog.archive-print{width:95vw;max-width:95vw;height:94vh;height:94dvh;max-height:94dvh;background:#030b11;border-color:#c6a36c;box-shadow:none;padding:0;overflow:hidden}
+dialog.archive-print button{display:block;position:relative;width:100%;height:100%;cursor:zoom-out}
+dialog.archive-print button:hover{filter:none}
+dialog.archive-print img{width:100%;height:100%;display:block;object-fit:contain}
+dialog.archive-print span{position:absolute;bottom:12px;right:12px;border:1px solid #d7b573;padding:.36em 1em;background:#091c24e8;color:#ffe5bc}
+@media (max-width:1120px){
+ .endings .achieve{grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:minmax(clamp(118px,16vw,184px),1fr)}
+}
+@media (max-height:600px) and (orientation:landscape){
+ .folio.library{gap:1.5vw}
+ .folio.library aside{flex-basis:clamp(164px,26vw,224px)}
+ .library .entry{font-size:14px;gap:.5em;padding:.45em .5em;min-height:35px}
+ .library aside h3{font-size:12px}
+ .book #article{padding:14px 2.8vw;font-size:15px;line-height:1.78}
+ .book #article h2{font-size:1.46em}
+ .endings .achieve{grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:clamp(86px,27dvh,150px)}
+ .endings .award span{font-size:13px;padding:.35em .1em}
+ .endings .award b{font-size:.85em;margin-right:.38em;letter-spacing:0}
+ .endings .medals{font-size:12px}
+ dialog.epilogue{padding:18px 24px}
+}
+@media (orientation:portrait),(max-width:590px){
+ .folio.library{flex-direction:column;gap:8px}
+ .folio.library aside{flex:0 0 auto;flex-direction:row;width:100%;max-height:56px;overflow:auto hidden;gap:4px;padding:0 0 4px;scrollbar-width:thin}
+ .library aside h3{display:none}
+ .library .entry{border-left:none;border-bottom:2px solid transparent;white-space:nowrap;padding:.65em .85em;gap:.5em;min-height:38px}
+ .library .entry.chosen,.library .entry.chosen:hover{border-bottom-color:#d6b675}
+ .book #article{padding:18px 5vw}
+ .book #article h2{font-size:1.53em}
+ .book #article li span{margin-left:0;display:block}
+ .book #article dl div{grid-template-columns:5.2em minmax(0,1fr)}
+ .book #article nav button{font-size:.94em}
+ .endings .achieve{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:clamp(114px,32vw,225px)}
+ .endings .award span{font-size:14px}
+}
+@media (max-width:380px){
+ .endings .award span{font-size:13px}
+ .book #article{font-size:15px;padding:14px}
+ .book #article dl{padding:.65em .85em}
+}

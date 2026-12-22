@@ -1,0 +1,27 @@
+《东方快车谋杀案》标题字
+XIII Serif Bold (serif.woff2) 是 Noto Serif SC 2.003 的本地字形子集，字重 700，采用 WOFF2 格式。保留汉字、中文标点和拉丁字符，字体内部名称已更新。
+
+Original font © 2017–2024 Adobe (http://www.adobe.com/).
+Source and license supplied by Google Fonts
+https://github.com/google/fonts/tree/main/ofl/notoserifsc
+https://github.com/google/fonts/blob/main/ofl/notoserifsc/OFL.txt
+
+The modified font is distributed under the SIL Open Font License, Version 1.1. See OFL.txt.
+
+《东方快车谋杀案》对话字
+XIII Script Regular (wenkai.woff2) 是 LXGW WenKai TC 1.330（霞鹜文楷 TC）的本地子集，字重 400。
+本版保留原字形并更新字体内部名称，另绘制空间操作按钮的旋转符号 ↻ 和定位符号 ⌖。
+本地字体随游戏提供，游玩时无需联网下载。
+
+Copyright 2024 The LXGW WenKai Project Authors (https://github.com/lxgw/LxgwWenkaiTC)
+https://github.com/google/fonts/tree/main/ofl/lxgwwenkaitc
+https://github.com/google/fonts/blob/main/ofl/lxgwwenkaitc/OFL.txt
+The modified font is distributed under the SIL Open Font License, Version 1.1. See LXGW-OFL.txt.
+
+字形核对
+使用 fontTools 4.69.1 生成 WOFF2 文件并重新读取。按 Unicode 码位去重，各组有重叠。
+剧情与结局（act1.js、inquiry.js、finale.js、ends.js）共 1477 个不同汉字，全部覆盖。
+人物与作品档案（library.js、archive.js）共 1128 个不同汉字，全部覆盖。
+舞台与互动说明（theatre.js）共 332 个不同汉字，全部覆盖。
+游戏根目录下的界面、剧情和档案合计 1698 个不同汉字，全部覆盖。
+

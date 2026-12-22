@@ -1,0 +1,112 @@
+/* The paint and all five click targets use the original 830 by 464 plate.
+   Keep the whole bed and window visible in both orientations. */
+.cabinWorld .sp-room{
+  position:absolute;inset:0;overflow:hidden;isolation:isolate;
+  background:#080e13;user-select:none;container-type:size;
+}
+.cabinWorld .sp-room:before{
+  content:"";position:absolute;inset:-8%;
+  background:linear-gradient(#06111ec7,#1a120e9e,#020a14e6),url(images/cabin.webp) center/cover;
+  filter:blur(21px);pointer-events:none;
+}
+.cabin-map{
+  position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
+  width:min(178.879vh,149vw);width:min(178.879cqh,149cqw);aspect-ratio:830 / 464;
+  background:url(images/cabin.webp) center/100% 100% no-repeat;
+  box-shadow:0 0 0 1px #e6b96c75,0 0 0 5px #060e1b80,0 16px 40px #0408128c;
+}
+@media(max-aspect-ratio:830/464){
+  .cabin-map{left:65%;transform:translate(-65%,-50%)}
+}
+.cabin-map:after{
+  content:"";position:absolute;inset:0;pointer-events:none;z-index:1;
+  background:radial-gradient(ellipse at 54% 49%,transparent 47%,#0b0b1a44 88%,#04071578),
+    linear-gradient(#050e1991,transparent 19%,transparent 84%,#090d19a6);
+}
+.cabin-pajamas,.cabin-silk,.cabin-pajamas img{position:absolute;pointer-events:none;user-select:none}
+.cabin-pajamas{
+  top:50.4%;left:74.5%;width:11%;height:8.9%;transform:rotate(-10deg) skewX(-42deg);
+  background:url(spaces/shirt.webp) center/100% 100%;border-radius:9% 8% 12% 8%;
+  box-shadow:0 2px 0 #302b31,0 4px 0 #64606a,1px 6px 2px #201922;
+  filter:brightness(.91) sepia(.12) drop-shadow(1px 3px 2px #180806a6);
+}
+.cabin-pajamas img{left:54%;top:28%;width:26%;height:31%;transform:rotate(8deg)}
+.cabin-pajamas:after{
+  content:"";position:absolute;left:51%;top:50%;width:32%;height:30%;border-top:1px solid #8e8c95;
+  background:url(spaces/pajamas.webp) center/230% 220%;box-shadow:0 1px 2px #161217;
+}
+.cabin-silk{
+  width:8.4%;height:9.6%;left:61.4%;top:84.1%;
+  transform:rotate(-7deg) skewX(-14deg);filter:brightness(.87) drop-shadow(2px 5px 4px #160e15c2);
+}
+.cabin-map button.sp-glint{
+  position:absolute;z-index:2;translate:-50% -50%;min-width:44px;min-height:44px;
+  border:0;border-radius:16px;cursor:pointer;touch-action:manipulation;
+}
+.cabin-map [data-sp-id=window]{left:31%;top:33%;width:17%;height:26%}
+.cabin-map [data-sp-id=water]{left:39.4%;top:55%;width:11.6%;height:17%;--mx:22%;--my:35%}
+.cabin-map [data-sp-id=paper]{left:51.7%;top:59%;width:12.2%;height:16%;--mx:78%;--my:48%}
+.cabin-map [data-sp-id=watch]{left:79.7%;top:54%;width:14%;height:22%;--mx:40%;--my:15%}
+.cabin-map [data-sp-id=silk]{left:65.5%;top:85%;width:14%;height:19%;--mx:51%;--my:20%}
+.cabin-map .sp-star{
+  position:absolute;left:var(--mx,50%);top:var(--my,50%);translate:-50% -50%;pointer-events:none;
+  display:grid;place-items:center;width:clamp(24px,4.6vmin,42px);aspect-ratio:1;
+  color:#fff6cd;border-radius:50%;border:1px solid #ffe0a2c9;background:#180e0a73;
+  box-shadow:inset 0 0 6px #ffb14c7a,0 0 2px 2px #42231199,0 0 20px #ffb3408c;
+}
+.cabin-map .sp-star:before{
+  content:"";width:75%;height:75%;background:#fff5c4;
+  clip-path:polygon(50% 0%,61% 39%,100% 50%,61% 61%,50% 100%,39% 61%,0% 50%,39% 39%);
+  animation:cabinTwinkle 2.9s infinite ease-in-out;
+}
+@keyframes cabinTwinkle{0%,100%{scale:.74;opacity:.82}45%{scale:1;opacity:1}60%{scale:.9}75%{scale:1}}
+.cabin-map .sp-glint:is(:hover,:focus-visible) .sp-star{background:#8a531e;box-shadow:0 0 0 4px #ffda916b,0 0 28px #fbb358c2}
+.cabin-map .sp-found .sp-star{background:#10362cef;border-color:#a4bb9b;box-shadow:0 0 8px #0919238f}
+.cabin-map .sp-found .sp-star:before{
+  content:"✓";display:grid;place-items:center;background:none;clip-path:none;
+  animation:none;color:#e2f2cc;font:700 clamp(14px,3vmin,22px)/1 Arial,sans-serif;
+}
+.cabin-map .sp-caption{
+  position:absolute;left:var(--mx,50%);top:var(--my,50%);translate:-50% calc(-100% - clamp(18px,3.4vmin,31px));
+  padding:4px 12px;font:700 clamp(14px,1.9vh,19px)/1.4 var(--h);letter-spacing:.07em;
+  color:#ffecc3;background:#061121ec;border-block:1px solid #d7b271ac;
+  opacity:0;transition:opacity .2s;pointer-events:none;
+}
+.cabin-map .sp-glint:focus-visible,.cabin-map .sp-glint:hover{z-index:3}
+.cabin-map .sp-glint:focus-visible .sp-caption{opacity:1}
+@media(hover:hover){.cabin-map .sp-glint:hover .sp-caption{opacity:1}}
+@media(orientation:landscape){
+  .cabinWorld+.survey{left:var(--safe);transform:none}
+}
+@media(orientation:portrait){
+  .cabinWorld+.survey{bottom:max(16px,env(safe-area-inset-bottom),calc(25dvh - 20vw - 24px))}
+  #panel.cast .castIndex button:last-child:nth-child(odd){grid-column:1 / -1;justify-content:center}
+}
+/* Small screens keep the photograph, question and actions together. */
+@media(orientation:portrait) and (max-height:710px){
+  dialog.inspection{width:94vw;padding:17px 5vw}
+  .inspection .sample{float:right;margin:0 0 7px 10px}
+  .inspection .sample>*{width:min(19vw,78px);margin:0}
+  .inspection .lab h3{font-size:19px}
+  .inspection .lab p{font-size:16px;line-height:1.48;margin-bottom:.5em}
+  .inspection .lab .correction{font-size:14px}
+  .inspection .lab .probe{clear:both;padding:.4em .65em}
+}
+@media(orientation:landscape) and (max-height:440px){
+  dialog.inspection{width:min(95vw,880px);max-height:96dvh;padding:14px 18px}
+  .inspection .lab{position:relative;gap:15px;--photo:min(28vh,16vw)}
+  .inspection .sample>*{width:var(--photo)}
+  .inspection .lab small{display:none}
+  .inspection .lab h3{margin:0 auto .26em;font-size:19px}
+  .inspection .lab p{font-size:16px;line-height:1.45;margin-bottom:.42em}
+  .inspection .lab .correction{font-size:14px}
+  .inspection .lab .defer{position:absolute;bottom:0;left:0;width:var(--photo);min-height:36px}
+  .inspection .lab .probe{margin:.28em 0;line-height:1.34;padding:.35em .65em}
+}
+@media(orientation:landscape) and (max-height:345px){
+  .inspection .lab p{font-size:15px;line-height:1.36}
+  .inspection .lab .probe{min-height:31px;padding:.25em .65em}
+}
+@media(prefers-reduced-motion:reduce){
+  .cabin-map .sp-star:before{animation:none}
+}
